@@ -15,7 +15,7 @@ public abstract class MenuScreen : LocationScript
     protected readonly List<Button> Buttons = new();
 
     /// <summary>True when the game is played in English (menus have a picture per language).</summary>
-    protected bool English => World.Data.Language == Language.English;
+    protected bool English => World.Data.Language != Language.German;
 
     Button? _hover;
 
@@ -304,7 +304,7 @@ public sealed class OptionsScreen : MenuScreen
             _dragging = MusicSlider;
         else if (IsOnObject(English ? "COMMON_FLAG_D" : "COMMON_FLAG_GBR", x, y))
         {
-            Session.SwitchLanguage(English ? Language.German : Language.English);
+            Session.SwitchLanguage(World.Data.OtherLanguage);
             return true;
         }
         else

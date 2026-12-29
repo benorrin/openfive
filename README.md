@@ -24,13 +24,13 @@ image of it) and play the original adventure again, in a window or fullscreen, a
 no emulator or old copy of Windows needed.
 
 * 🗺️ **The whole adventure**, from the intro to the closing credits
-* 🇬🇧🇩🇪 **English and German**: both languages are on every CD; switch with the flag in the options menu
+* 🇬🇧🇩🇪🇫🇷 **English, German and French**: every CD has German plus one other language (English, or French on the French release *Le Club des Cinq*); switch with the flag in the options menu
 * 🖥️ **Any window size or fullscreen**, with smooth or sharp pixel scaling
 * 💾 **Save and load** at any time
 
 > [!IMPORTANT]
 > OpenFive does **not** include the game itself. You need your own copy of the original
-> *Famous Five: Treasure Island* CD (English or German). OpenFive reads the graphics, speech and
+> *Famous Five: Treasure Island* CD (English, German or French release). OpenFive reads the graphics, speech and
 > music from it every time it runs.
 
 ## Download
@@ -115,7 +115,7 @@ You won't need these to play, but they're there if you start OpenFive from a ter
 | Option | What it does |
 |--------|--------------|
 | `--disc PATH` | Disc image or mounted CD to use (or set `OPENFIVE_DISC`) |
-| `--lang en` / `--lang de` | Play in English or German |
+| `--lang en` / `de` / `fr` | Play in English, German or French (French only on the French CD; otherwise the disc's other language is used) |
 | `--fullscreen` | Start fullscreen |
 | `--sharp` | Sharp pixel scaling instead of smooth |
 | `--skip-intro` | Start at the main menu |

@@ -58,7 +58,7 @@ public sealed class Settings
     /// <summary>Names shown when the pointer rests on something.</summary>
     public bool HoverLabels { get; set; } = true;
 
-    /// <summary>Game language: "en" or "de".</summary>
+    /// <summary>Game language: "en", "de" or "fr".</summary>
     public string Language { get; set; } = "en";
 
     /// <summary>Start in full-screen mode.</summary>

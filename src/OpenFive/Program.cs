@@ -24,7 +24,8 @@ static class Program
         // Started from the desktop, without a disc: ask for the image.
         if (opt.Disc == null && opt.Play == null && opt.Script == null && opt.Screenshot == null)
             opt.Disc = DiscPicker.Ask();
-        opt.Language ??= settings.Language.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? Language.German : Language.English;
+        bool languageGiven = opt.Language != null;
+        opt.Language ??= Languages.Parse(settings.Language) ?? Language.English;
         if (opt.Disc == null)
         {
             Fail("OpenFive needs your Famous Five: Treasure Island CD or a disc image of it.\n\n" +
@@ -38,6 +39,8 @@ static class Program
         try
         {
             data = new GameData(GameFiles.Open(opt.Disc), opt.Language.Value);
+            if (languageGiven && data.Language != opt.Language)
+                Console.Error.WriteLine($"This disc has no {opt.Language} version; playing in {data.Language}.");
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException)
         {

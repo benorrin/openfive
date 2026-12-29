@@ -196,7 +196,7 @@ public sealed class GameSession
     {
         World.Data.Language = language;
         World.Data.LoadTexts();
-        Settings.Language = language == Language.German ? "de" : "en";
+        Settings.Language = Languages.Code(language);
         Settings.Save();
         ChangeLocation(World.Scene?.Name ?? "menue");
     }
