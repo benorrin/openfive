@@ -56,7 +56,7 @@ sealed class Options
     public const string Help =
         "usage: openfive --disc PATH [options]\n" +
         "  --disc PATH        game CD image (.cue, .ccd, .img, .bin, .iso) or mounted CD directory\n" +
-        "  --lang en|de       language (default en)\n" +
+        "  --lang en|de|fr    language (default: the last one used, else English; fr only on the French disc)\n" +
         "  --fullscreen       start in fullscreen (F11 or Alt+Enter toggles)\n" +
         "  --sharp            sharp pixel scaling instead of smooth (F12 toggles)\n" +
         "  --skip-intro       start at the main menu\n" +
@@ -90,9 +90,9 @@ sealed class Options
                     o.Disc = Next();
                     break;
                 case "--lang":
-                    o.Language = Next().StartsWith("de", StringComparison.OrdinalIgnoreCase)
-                        ? Engine.Language.German
-                        : Engine.Language.English;
+                    string lang = Next();
+                    o.Language = Engine.Languages.Parse(lang)
+                        ?? throw new ArgumentException($"unknown language '{lang}' (use en, de or fr)");
                     break;
                 case "--skip-intro":
                     o.SkipIntro = true;

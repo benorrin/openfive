@@ -3,13 +3,45 @@ using OpenFive.Engine.IO;
 
 namespace OpenFive.Engine;
 
-/// <summary>The language the game is played in (the disc has both).</summary>
+/// <summary>
+/// The language the game is played in. Every disc has German plus one other language (English
+/// on the English and German releases, French on the French one).
+/// </summary>
 public enum Language
 {
     /// <summary>English texts and speech.</summary>
     English,
     /// <summary>German texts and speech.</summary>
     German,
+    /// <summary>French texts and speech (the French release keeps them in the English folders).</summary>
+    French,
+}
+
+/// <summary>Language names as used on the command line and in the settings.</summary>
+public static class Languages
+{
+    /// <summary>The short code of a language ("en", "de" or "fr").</summary>
+    public static string Code(Language language) => language switch
+    {
+        Language.German => "de",
+        Language.French => "fr",
+        _ => "en",
+    };
+
+    /// <summary>The language of a code or name ("de", "german", "fr", ...), or null if it is not one.</summary>
+    public static Language? Parse(string? text)
+    {
+        string t = (text ?? "").Trim().ToLowerInvariant();
+        if (t.Length < 2)
+            return null;
+        if (t.StartsWith("en"))
+            return Language.English;
+        if (t.StartsWith("de") || t.StartsWith("ge"))
+            return Language.German;
+        if (t.StartsWith("fr"))
+            return Language.French;
+        return null;
+    }
 }
 
 /// <summary>
@@ -28,6 +60,12 @@ public sealed class GameData : IDisposable
     /// <summary>The language texts and speech are read in (call <see cref="LoadTexts"/> after changing it).</summary>
     public Language Language { get; set; }
 
+    /// <summary>The disc's second language next to German: English, or French on the French release.</summary>
+    public Language SecondLanguage { get; }
+
+    /// <summary>The language the other language flag switches to.</summary>
+    public Language OtherLanguage => Language == Language.German ? SecondLanguage : Language.German;
+
     /// <summary>Where the files come from (disc image or folder), for messages.</summary>
     public string Source => _files.Source;
 
@@ -42,10 +80,13 @@ public sealed class GameData : IDisposable
     public GameData(IGameFiles files, Language language = Language.English)
     {
         _files = files;
-        Language = language;
         if (!_files.Exists(ResPath("common.res")))
             throw new InvalidDataException(
                 $"'{files.Source}' does not look like the Famous Five: Treasure Island CD (Res/common.res is missing).");
+        // The French release has an "aide" help folder (the others "help" and "hilfe").
+        SecondLanguage = _files.List("aide").Any() ? Language.French : Language.English;
+        // A language the disc does not have becomes its second language.
+        Language = language == Language.German ? language : SecondLanguage;
         LoadTexts();
     }
 
